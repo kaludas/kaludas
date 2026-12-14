@@ -1,7 +1,11 @@
 <h2 align="center">🐍 My Contributions 🐍</h2>
 
+<h2 align="center">〰️ My Contributions 〰️</h2>
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kaludas/kaludas/output/github-contribution-grid-snake-dark.svg" alt="Snake animation" />
+  <a href="https://hertzneuro.com">
+    <img src="https://raw.githubusercontent.com/kaludas/kaludas/output/github-contribution-wave-dark.svg" alt="HertzNeuro Contribution Wave" />
+  </a>
 </p>
 
 ---
