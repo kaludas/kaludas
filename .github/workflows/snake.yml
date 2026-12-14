@@ -1,9 +1,9 @@
-name: Generate Snake
+name: Generate Hertz Wave
 
 on:
   schedule:
-    - cron: "0 */12 * * *" # Met à jour le serpent toutes les 12 heures
-  workflow_dispatch: # Permet de lancer l'action manuellement
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
 
 jobs:
   generate:
@@ -11,14 +11,15 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - name: generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: push github-contribution-grid-snake.svg to the output branch
+      - name: Generate oscillating wave SVG
+        run: node .github/scripts/generate-wave.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push wave SVG to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
